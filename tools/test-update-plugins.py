@@ -22,7 +22,7 @@ class UpdatePluginsTest(unittest.TestCase):
 
     def update(self, content, destination="scripts/example.lua"):
         source = self.root / "download"
-        source.write_text(content)
+        source.write_bytes(content if isinstance(content, bytes) else content.encode())
         (self.root / ".github/plugin-sources.tsv").write_text(
             f"raw\t{source.as_uri()}\t-\t-\t{destination}\n"
         )
@@ -53,6 +53,18 @@ class UpdatePluginsTest(unittest.TestCase):
         result = self.update("")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.target.read_bytes(), previous)
+
+    def test_modernz_font_update_and_invalid_replacement(self):
+        destination = "fonts/modernz-icons.ttf"
+        font = (Path(__file__).resolve().parents[1] / destination).read_bytes()
+        target = self.root / destination
+        result = self.update(font, destination)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(target.read_bytes(), font)
+
+        result = self.update("invalid font", destination)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(target.read_bytes(), font)
 
 
 if __name__ == "__main__":

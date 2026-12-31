@@ -74,6 +74,12 @@ while IFS=$'\t' read -r kind source ref source_path destination; do
       fi
 
       validate_lua_tree "$staged" "$target"
+      if [[ "$destination" == fonts/modernz-icons.ttf ]]; then
+        if [[ "$(fc-scan --format '%{family[0]}' "$staged")" != modernz-icons ]]; then
+          echo "Expected the ModernZ icon font. Check the download and install fontconfig for fc-scan." >&2
+          exit 1
+        fi
+      fi
       mkdir -p -- "$(dirname -- "$target")"
       install -m 0644 "$staged" "$target"
       ;;

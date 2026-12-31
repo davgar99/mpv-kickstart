@@ -33,11 +33,11 @@ To install these configuration files for your mpv player:
 
 ## Automatic Plugin Updates
 
-The bundled plugins are synchronized from their official upstream repositories every Monday by GitHub Actions. Plugin sources are declared in `.github/plugin-sources.tsv`, and `tools/update-plugins.sh` downloads or checks out each update and validates its Lua files before it can be committed.
+Every Monday, GitHub Actions checks the eight bundled plugins and the ModernZ icon font against the upstream sources in `.github/plugin-sources.tsv`. When changes pass validation, the workflow opens or refreshes a pull request for review.
 
 The updater supports both single-file plugins and multi-file plugin bundles such as mpv-file-browser. Local `script-opts` customization is preserved. The updater only migrates known options when an upstream plugin removes or renames them. GitHub Actions dependencies are maintained separately by Dependabot.
 
-To update and validate plugins manually:
+To update and validate plugins manually, install Lua 5.4 and Fontconfig (`fc-scan`), then run the following commands from the repository root.
 
 ```bash
 bash tools/update-plugins.sh
