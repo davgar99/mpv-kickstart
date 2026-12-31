@@ -1,7 +1,7 @@
 # mpv-kickstart
 
-<p align="center"><img width="2115" height="1317" alt="mpv screenshot" src="https://github.com/user-attachments/assets/9f47bc02-bb7d-4a8c-af4d-daa84fead54c" /></p>
-<p align="center"><img width="2115" height="1317" alt="mpv screenshot" src="https://github.com/user-attachments/assets/4cb0acd4-ab59-4b94-bd94-2fff327a68d2" /></p>
+<p align="center"><img width="1920" height="1122" alt="mpv with the pause indicator visible" src="docs/screenshots/paused.webp" /></p>
+<p align="center"><img width="1920" height="1122" alt="mpv showing playback statistics and subtitles" src="docs/screenshots/playback-stats.webp" /></p>
 <p align="center"><img width="2115" height="1317" alt="mpv screenshot" src="https://github.com/user-attachments/assets/34ae1aab-fc41-4449-9c5c-b2d2c4ceb144" /></p>
 
 This mpv configuration serves as a solid foundation for your own setup. It aims for a lightweight, VLC-like desktop media-player experience without turning mpv into a large plugin bundle.
